@@ -38,7 +38,7 @@ export function availableIn(menu, category) {
 // Hint: start with  const { name, price, available } = item;
 export function menuLine(item) {
   const { name, price, available } = item;
-  return `${name} — ${price} THB ${available ? "" : " (sold out)"}`;
+  return `${name} — ${price} THB${available ? "" : " (sold out)"}`;
 }
 
 // Task 6 — spread
