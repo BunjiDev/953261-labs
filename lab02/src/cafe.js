@@ -98,3 +98,10 @@ export function namesByCategory(menu) {
     {}
   );
 }
+
+/// MY OWN FUNC
+export function itemsWithTag(menu, tag) {
+  return menu
+    .filter((item) => item.tags.includes(tag))
+    .map((item) => item.name);
+}
