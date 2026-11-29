@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _YOUR FULL NAME_ |
-| **Nickname** | _YOUR NICKNAME_ |
-| **Student ID** | _YOUR STUDENT ID_ |
+| **Name** | Sukonpat Paowan |
+| **Nickname** | Folk |
+| **Student ID** | 692115041 |
 | **Section** | 701 |
 
 ## How to run
