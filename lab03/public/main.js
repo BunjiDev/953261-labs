@@ -20,27 +20,43 @@ function showMenu(category) {
 }
 
 async function start() {
-  // TODO 1 — put "Loading menu…" in the status element (textContent)
+  // TODO 1 — show loading text while fetching
+  status.textContent = "Loading menu…";
 
   try {
-    // TODO 2 — await getPageData(), then:
-    //   · shop name → shopName,  "Nimman, Chiang Mai · open 08:00–18:00 · <message>" → shopInfo
-    //   · save data.menu in the variable menu, call showMenu("all"), and clear the status text
+    // TODO 2 — fetch shop & menu data, update header, and render all cards
+    const data = await getPageData();
+    shopName.textContent = data.shop.name;
+    shopInfo.textContent = `${data.shop.location} · open ${data.shop.hours} · ${data.shop.message}`;
 
+    menu = data.menu;
+    showMenu("all");
+    status.textContent = "";
   } catch (err) {
-    // TODO 3 — show "Sorry, the menu could not be loaded (HTTP 500). Please try again later."
-    //   in the status element, and add the class "error" to it (classList.add)
-    //   Test it with:  npm run broken
-
+    // TODO 3 — display error message and style #status as an error
+    status.textContent = `Sorry, the menu could not be loaded (${err.message}). Please try again later.`;
+    status.classList.add("error");
   }
 }
 
-// TODO 4 — for every button: when it is clicked, showMenu(button.dataset.category)
-//   Extra: move the "active" class to the clicked button.
+// TODO 4 — filter menu on button click and update the "active" button class
+buttons.forEach((button) => {
+  button.addEventListener("click", () => {
+    buttons.forEach((btn) => btn.classList.remove("active"));
+    button.classList.add("active");
+    showMenu(button.dataset.category);
+  });
+});
 
-
-// TODO 5 (Part D, solo) — the weather box: await getWeather() and put one line of text in #weather.
-//   If it fails (no internet), show "Weather is not available right now." — the menu must still work.
-
+// TODO 5 (Part D, solo) — fetch Chiang Mai weather separately so a failure won't break the menu
+async function loadWeather() {
+  try {
+    const { temperature, humidity } = await getWeather();
+    weather.textContent = `Chiang Mai: ${temperature}°C · ${humidity}% humidity`;
+  } catch (err) {
+    weather.textContent = "Weather is not available right now.";
+  }
+}
 
 start();
+loadWeather();
