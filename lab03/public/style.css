@@ -1,0 +1,23 @@
+/* 953261 Lab 3 — Kad Café. You may change the look, but keep the ids and classes used by main.js. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, "Segoe UI", "Noto Sans Thai", sans-serif; color: #1d2b24; background: #fafbf8; }
+header { background: #173a2e; color: #fff; padding: 2rem 1.5rem 1.5rem; }
+header h1 { margin: 0 0 .25rem; font-size: 2rem; }
+header p { margin: .25rem 0; color: #cfe0d6; }
+.weather { font-size: .95rem; color: #e8912d !important; min-height: 1.2em; }
+main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+.filters { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.filters button { border: 1px solid #8fbfa4; background: #fff; color: #173a2e; padding: .5rem 1rem; border-radius: 999px; font-size: 1rem; cursor: pointer; }
+.filters button.active { background: #173a2e; color: #fff; border-color: #173a2e; }
+.filters button:focus-visible { outline: 3px solid #e8912d; outline-offset: 2px; }
+#status { min-height: 1.5em; font-weight: 600; }
+#status.error { color: #b3261e; background: #fdecea; padding: .75rem 1rem; border-radius: 8px; }
+.menu { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.card { background: #fff; border: 1px solid #e4f0e8; border-radius: 12px; padding: 1rem 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.card p { margin: 0; color: #2e8b57; font-weight: 700; }
+.card.sold-out { opacity: .55; }
+.card.sold-out p { color: #8a988f; }
+.empty { grid-column: 1 / -1; color: #5e6e66; }
+footer { text-align: center; color: #8a988f; font-size: .85rem; padding: 2rem 1rem; }
+footer a { color: #2e8b57; }

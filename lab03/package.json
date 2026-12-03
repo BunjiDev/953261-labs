@@ -1,0 +1,17 @@
+{
+  "name": "953261-lab03",
+  "version": "1.0.0",
+  "description": "953261 Lab 3 — Modern JavaScript II: JSON, Promises, async/await, fetch and DOM rendering",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "slow": "node server.js --slow",
+    "broken": "node server.js --broken",
+    "warmup": "node warmup.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
