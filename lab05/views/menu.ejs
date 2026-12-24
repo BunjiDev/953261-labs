@@ -1,0 +1,21 @@
+<%# Task 3: include head and header here %>
+
+<h1>Menu</h1>
+<p class="filters">
+  <a href="/menu">All</a>
+  <a href="/menu?category=drink">Drinks</a>
+  <a href="/menu?category=food">Food</a>
+  <a href="/menu?category=dessert">Desserts</a>
+</p>
+
+<ul class="menu">
+  <%# Task 3: one card for each item in items. Loop, then change the fixed text to values. %>
+    <li class="card">
+      <h2><a href="/menu/D01">Thai Iced Tea</a></h2>
+      <%# if the item is available: the price. If not: Sold out %>
+      <p class="price">45 THB</p>
+      <p class="sold-out">Sold out</p>
+    </li>
+</ul>
+
+<%# Task 3: include footer here %>
